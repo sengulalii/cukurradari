@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../models/pothole.dart';
 import '../services/drive_session.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
