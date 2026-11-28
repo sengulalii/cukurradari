@@ -10,12 +10,18 @@ class OnboardingScreen extends StatelessWidget {
 
   Future<void> _start(BuildContext context) async {
     final settings = AppScope.of(context).settings;
+    final messenger = ScaffoldMessenger.of(context);
     try {
       final p = await Geolocator.checkPermission();
       if (p == LocationPermission.denied) {
         await Geolocator.requestPermission();
       }
-    } catch (_) {}
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(
+        content: Text('Konum izni istenemedi (manifest/plist izinleri eksik olabilir): $e'),
+      ));
+      await Future<void>.delayed(const Duration(seconds: 3));
+    }
     await settings.setBool('onboarded', true);
   }
 

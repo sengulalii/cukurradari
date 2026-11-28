@@ -62,16 +62,22 @@ class DriveSession extends ChangeNotifier {
   /// İzin ve servis kontrolü; sorun varsa kullanıcıya gösterilecek mesaj döner.
   Future<String?> start() async {
     if (active) return null;
-    if (!await Geolocator.isLocationServiceEnabled()) {
-      return 'Konum servisi kapalı. Lütfen konumu aç.';
-    }
-    var perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) {
-      perm = await Geolocator.requestPermission();
-    }
-    if (perm == LocationPermission.denied ||
-        perm == LocationPermission.deniedForever) {
-      return 'Sürüş modu için konum izni gerekli.';
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        return 'Konum servisi kapalı. Lütfen konumu aç.';
+      }
+      var perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission();
+      }
+      if (perm == LocationPermission.deniedForever) {
+        return 'Konum izni kalıcı olarak reddedilmiş. Telefon ayarlarından Çukur Radarı için konumu aç.';
+      }
+      if (perm == LocationPermission.denied) {
+        return 'Sürüş modu için konum izni gerekli.';
+      }
+    } catch (e) {
+      return 'Konum izni kullanılamıyor (AndroidManifest/Info.plist izinleri eksik olabilir): $e';
     }
 
     trip.clear();
