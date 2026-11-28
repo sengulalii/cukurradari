@@ -12,7 +12,7 @@ dependencies:
   google_fonts: ^6.2.1
   sensors_plus: ^6.1.1
   geolocator: ^13.0.2
-  geocoding: ^3.0.0
+  geocoding: ^4.0.0
   flutter_map: ^7.0.2
   latlong2: ^0.9.1
   shared_preferences: ^2.3.3
