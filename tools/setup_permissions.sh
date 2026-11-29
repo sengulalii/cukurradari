@@ -10,12 +10,8 @@ if [ -f "$MANIFEST" ]; then
   if grep -q "ACCESS_FINE_LOCATION" "$MANIFEST"; then
     echo "Android: izinler zaten ekli."
   else
-    # <manifest ...> satırından hemen sonra ekle
-    sed -i.bak '0,/<manifest[^>]*>/s//&\
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"\/>\
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"\/>\
-    <uses-permission android:name="android.permission.INTERNET"\/>/' "$MANIFEST"
-    rm -f "$MANIFEST.bak"
+    # <manifest ...> satırından hemen sonra ekle (macOS ve Linux'ta çalışır)
+    perl -0pi -e 's|(<manifest[^>]*>)|$1\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <uses-permission android:name="android.permission.INTERNET"/>|' "$MANIFEST"
     echo "Android: konum ve internet izinleri eklendi."
   fi
 else
